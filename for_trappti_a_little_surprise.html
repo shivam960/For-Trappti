@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>For Trappti... ✨🤍</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Romantic cursive + clean sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #ffd6e8 0%, #e0c3fc 35%, #b892ff 68%, #4a235a 100%);
+      background-size: 300% 300%;
+      animation: gradientShift 16s ease infinite;
+      color: #fff;
+    }
+
+    .font-cursive {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .font-serif-elegant {
+      font-family: 'Playfair Display', serif;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Ambient twinkling stars canvas */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Floating hearts & balloons layer */
+    #floating-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -80px;
+      user-select: none;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 4px 10px rgba(255, 105, 180, 0.35));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translateY(-50vh) translateX(22px) rotate(10deg) scale(1);
+      }
+      88% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(-18px) rotate(-8deg) scale(1.05);
+        opacity: 0;
+      }
+    }
+
+    /* Glassmorphic cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 20px 50px rgba(45, 12, 65, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .glass-dark {
+      background: rgba(34, 15, 48, 0.42);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 210, 232, 0.28);
+      box-shadow: 0 20px 55px rgba(20, 6, 30, 0.45);
+    }
+
+    /* Glowing rose button */
+    .btn-glow {
+      background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 50%, #c86dd7 100%);
+      box-shadow: 0 8px 25px rgba(255, 107, 157, 0.55), 0 0 18px rgba(255, 143, 171, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 32px rgba(255, 107, 157, 0.72), 0 0 26px rgba(255, 182, 193, 0.65);
+    }
+
+    .btn-glow:active {
+      transform: scale(0.97);
+    }
+
+    /* Playful escaping NO button */
+    #no-btn {
+      transition: left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s ease;
+    }
+
+    /* Page transitions */
+    .page-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+      position: relative;
+      z-index: 10;
+    }
+
+    .page-section.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Ken Burns zoom for gallery photo */
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.07) translate3d(-1%, -1%, 0); }
+      100% { transform: scale(1) translate3d(0, 0, 0); }
+    }
+
+    .ken-burns {
+      animation: kenBurns 12s ease-in-out infinite;
+    }
+
+    /* Equalizer bars for music player */
+    .eq-bar {
+      width: 3px;
+      height: 6px;
+      border-radius: 999px;
+      background: #ffd6e8;
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; height: 14px; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; height: 10px; }
+    .eq-bar:nth-child(4) { animation-delay: 0.45s; height: 16px; }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+      height: 4px !important;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+
+    /* Polaroid frame styling */
+    .polaroid-frame {
+      background: linear-gradient(160deg, rgba(255,255,255,0.96), rgba(255,244,249,0.94));
+      box-shadow: 0 22px 45px rgba(28, 8, 42, 0.38), 0 0 28px rgba(255, 175, 204, 0.3);
+      border-radius: 18px;
+    }
+
+    /* Heart confetti particle */
+    .confetti-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 20px;
+      animation: confettiBurst 1.4s ease-out forwards;
+    }
+
+    @keyframes confettiBurst {
+      0% {
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* Typewriter cursor */
+    .letter-paragraph {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .letter-paragraph.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 182, 210, 0.5);
+      border-radius: 999px;
+    }
+
+    /* Glow text */
+    .text-glow {
+      text-shadow: 0 2px 16px rgba(255, 168, 204, 0.75);
+    }
+  </style>
+</head>
+<body class="selection:bg-pink-400/40 selection:text-white">
+
+  <!-- Ambient Stars Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Floating Hearts & Balloons Container -->
+  <div id="floating-layer"></div>
+
+  <!-- Hidden YouTube Player Container (Music: Waleed Osman & Trickster - Chehra) -->
+  <div id="yt-player-wrapper" class="fixed -left-[9999px] -top-[9999px] w-1 h-1 opacity-0 pointer-events-none" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Discreet Floating Music Player Bar (Bottom, Visible on Page 2 & 3) -->
+  <div id="music-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 px-4 py-2.5 rounded-full glass-dark border border-pink-200/35 shadow-2xl max-w-[92vw]">
+    <button id="music-toggle-btn" class="w-9 h-9 rounded-full bg-pink-500/85 hover:bg-pink-400 flex items-center justify-center transition shadow shrink-0 cursor-pointer" title="Play / Pause Music">
+      <svg id="icon-play" class="w-4 h-4 text-white ml-0.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="icon-pause" class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+    <div class="flex flex-col leading-tight overflow-hidden pr-1">
+      <span class="text-[11px] sm:text-xs font-medium text-pink-100 truncate max-w-[175px] sm:max-w-[240px]">Chehra • Waleed Osman &amp; Trickster</span>
+      <span id="music-status" class="text-[10px] text-pink-200/80 truncate">Playing romantic vibe...</span>
+    </div>
+    <div id="eq-container" class="flex items-end gap-[2.5px] h-4 pr-1 shrink-0 eq-paused">
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 1: THE PLAYFUL WELCOME GATE                          -->
+  <!-- ========================================================= -->
+  <section id="page-1" class="page-section active min-h-screen w-full items-center justify-center px-4 py-10">
+    <div class="glass-card rounded-3xl p-7 sm:p-11 max-w-md w-full text-center relative overflow-visible">
+      
+      <!-- Decorative top badge -->
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/20 border border-white/30 text-xs tracking-wide text-white/95 mb-5 shadow-sm">
+        <span>✨</span>
+        <span>A Special Surprise</span>
+        <span>🤍</span>
+      </div>
+
+      <!-- Greeting -->
+      <h1 class="font-cursive text-5xl sm:text-6xl font-bold text-white text-glow mb-2 leading-tight">
+        Hey Trappti... ✨
+      </h1>
+      <p class="text-sm sm:text-base text-pink-50/95 font-light mb-7">
+        Ek chhota sa surprise hai sirf tumhare liye 🤍
+      </p>
+
+      <!-- Divider -->
+      <div class="w-20 h-[1.5px] bg-gradient-to-r from-transparent via-white/70 to-transparent mx-auto mb-7"></div>
+
+      <!-- Playful Question -->
+      <p class="font-serif-elegant text-lg sm:text-xl text-white mb-2">
+        Do you want to go to the next page?
+      </p>
+      <p class="font-cursive text-3xl text-pink-100 text-glow mb-7">
+        Yassssssss 💕
+      </p>
+
+      <!-- Playful feedback message when No is attempted -->
+      <div id="no-warning" class="min-h-[28px] mb-5 text-xs sm:text-sm font-medium text-yellow-100 drop-shadow transition-all duration-300 opacity-0 scale-95">
+        You can't click No! You have to click Yes! 😜
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center justify-center gap-4 relative min-h-[54px]">
+        <button id="yes-page1-btn" class="btn-glow text-white font-semibold px-9 py-3.5 rounded-full text-base sm:text-lg tracking-wide cursor-pointer z-20">
+          Yes 💖
+        </button>
+
+        <button id="no-btn" class="px-7 py-3.5 rounded-full border border-white/60 bg-white/15 hover:bg-white/25 text-white font-medium text-base cursor-pointer select-none z-30">
+          No
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 2: PHOTO GALLERY & MUSIC ("HER PICS WITH EDIT")      -->
+  <!-- ========================================================= -->
+  <section id="page-2" class="page-section min-h-screen w-full flex-col items-center justify-center px-4 pt-10 pb-24">
+    <div class="max-w-lg w-full flex flex-col items-center">
+      
+      <!-- Header -->
+      <div class="text-center mb-5">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] uppercase tracking-widest text-pink-100 mb-2">
+          Beautiful Like An Angel
+        </span>
+        <h2 class="font-cursive text-4xl sm:text-5xl text-white text-glow">
+          Some Moments of You ✨
+        </h2>
+      </div>
+
+      <!-- Edit Photos Toggle (for uploading the exact 13 local photos) -->
+      <div class="w-full flex items-center justify-between mb-3 px-1">
+        <span id="slide-counter" class="text-xs font-medium text-pink-100/90 bg-black/20 px-3 py-1 rounded-full backdrop-blur-sm">
+          1 / 13
+        </span>
+        <button id="toggle-edit-btn" class="text-xs font-medium text-white bg-white/20 hover:bg-white/30 border border-white/30 px-3.5 py-1.5 rounded-full transition flex items-center gap-1.5 backdrop-blur-sm cursor-pointer">
+          <span>📷</span>
+          <span>Add/Upload Her Photos</span>
+        </button>
+      </div>
+
+      <!-- Hidden Upload Panel -->
+      <div id="edit-panel" class="w-full hidden mb-4 p-4 rounded-2xl glass-dark text-center border border-pink-200/30">
+        <p class="text-xs text-pink-100 mb-3">
+          Apni exact 13 photos select karein ya current frame replace karein (sab kuch browser me safely load hoga).
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <label class="cursor-pointer btn-glow text-white text-xs font-medium px-4 py-2 rounded-full">
+            <span>Upload Current Frame</span>
+            <input id="single-photo-input" type="file" accept="image/*" class="hidden">
+          </label>
+          <label class="cursor-pointer bg-white/20 hover:bg-white/30 border border-white/35 text-white text-xs font-medium px-4 py-2 rounded-full transition">
+            <span>Upload Multiple (up to 13)</span>
+            <input id="multi-photo-input" type="file" accept="image/*" multiple class="hidden">
+          </label>
+        </div>
+      </div>
+
+      <!-- Polaroid Gallery Frame -->
+      <div class="polaroid-frame w-full p-3 sm:p-4 relative">
+        <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 shadow-inner">
+          <!-- Photo / Aesthetic Fallback -->
+          <img id="gallery-img" src="" alt="Trappti Moment" class="w-full h-full object-cover ken-burns transition-opacity duration-500">
+          
+          <!-- Elegant gradient vignette overlay -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10 pointer-events-none"></div>
+
+          <!-- Mood Tag -->
+          <div id="gallery-mood" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/35 backdrop-blur-md text-[11px] text-white/95 border border-white/25">
+            Blue Night Glow
+          </div>
+
+          <!-- Previous / Next touch targets -->
+          <button id="prev-slide-btn" class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm text-white flex items-center justify-center transition cursor-pointer" aria-label="Previous photo">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button id="next-slide-btn" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm text-white flex items-center justify-center transition cursor-pointer" aria-label="Next photo">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+
+          <!-- Floating sparkles bottom corner -->
+          <span class="absolute bottom-3 right-3 text-xl drop-shadow">🧿🤍</span>
+        </div>
+
+        <!-- Polaroid Caption Area -->
+        <div class="pt-3.5 pb-1 px-2 text-center">
+          <p id="gallery-caption" class="font-cursive text-2xl sm:text-3xl text-purple-900 leading-snug">
+            Glowing like the midnight sky...
+          </p>
+          <div class="flex items-center justify-center gap-3 mt-2.5">
+            <button id="slideshow-toggle-btn" class="text-[11px] font-medium text-purple-800/80 hover:text-purple-950 bg-purple-100/90 px-3 py-1 rounded-full transition cursor-pointer flex items-center gap-1">
+              <span id="slideshow-icon">⏸</span>
+              <span id="slideshow-label">Auto Play: On</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dot Indicators -->
+      <div id="dots-container" class="flex flex-wrap items-center justify-center gap-1.5 mt-4 mb-6"></div>
+
+      <!-- Proceed to Page 3 Button -->
+      <button id="to-page3-btn" class="btn-glow text-white font-semibold px-8 py-3.5 rounded-full text-base sm:text-lg tracking-wide flex items-center gap-2 cursor-pointer">
+        <span>Read My Message</span>
+        <span>💌</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 3: HEARTFELT HINGLISH MESSAGE & REPLY BOX            -->
+  <!-- ========================================================= -->
+  <section id="page-3" class="page-section min-h-screen w-full flex-col items-center justify-center px-4 pt-10 pb-24">
+    <div class="glass-dark rounded-3xl p-6 sm:p-10 max-w-xl w-full relative">
+      
+      <!-- Top decorative line -->
+      <div class="text-center mb-6">
+        <span class="text-3xl inline-block mb-1">💌</span>
+        <h2 class="font-cursive text-4xl sm:text-5xl text-pink-100 text-glow">
+          Dil Ki Baat...
+        </h2>
+        <div class="w-24 h-[1.5px] bg-gradient-to-r from-transparent via-pink-300/70 to-transparent mx-auto mt-2"></div>
+      </div>
+
+      <!-- Heartfelt Hinglish Letter -->
+      <div id="letter-content" class="space-y-4 text-sm sm:text-[15.5px] leading-relaxed text-pink-50/95 font-light">
+        <p class="letter-paragraph font-medium text-pink-100">
+          Hey Trappti... <span class="text-pink-200/90 font-normal">(haan, tumhe pta hai na main tumhe Trappti kyu bulata hu? 😉)</span>
+        </p>
+
+        <p class="letter-paragraph">
+          Yaad hai hum QuackQuack par mile the? Tum itni pretty aur beautiful ho, bilkul ek angel jaisi. Jab maine pehli baar message kiya tha, tum reply dene me thoda time leti thi... par phir 20 din baad jab tumne khud mera number manga aur 2 din baad raat ko 12 baje WhatsApp par tumhara <span class="font-medium text-pink-100">msg</span> aaya—sach kahu to us waqt tumhara msg dekh kar main itna khush hua tha ki bata nahi sakta.
+        </p>
+
+        <p class="letter-paragraph">
+          Phir hamari kam se kam 1 ghante se zyada ki baatein, aur agle kuchh din subah-raat lagatar baat karna... tumhara itna bolna, tumhari aawaz, aur tumhari woh pyari si naughtiness—mujhe sab kuch bahut pasand hai. Sach me, main dil se khush ho jata hu tumhari baatein sun kar.
+        </p>
+
+        <p class="letter-paragraph">
+          Par achanak pata nahi kya ho gaya hai... tum bahut sad-sad rehne lagi ho. Kuchh to hai jo tumhe pareshan kar raha hai, aur main chahta hu ki jo bhi ho, tum mujhse share karo. Hum abhi shuruwat me hi hain aur acche dost hain, par main hamesha tumhare saath khada rehna chahta hu—jab bhi baat karne ka man ho, main yahin hu.
+        </p>
+
+        <p class="letter-paragraph font-medium text-pink-100 bg-white/10 p-3.5 rounded-2xl border border-pink-200/20 text-center">
+          Itna sab dekh kar please itna kuchh karne ke baad reply to kar hi sakti ho, hai na? 🤍
+        </p>
+      </div>
+
+      <!-- Yes Trigger Button -->
+      <div id="reply-trigger-wrap" class="mt-7 text-center">
+        <button id="reveal-reply-btn" class="btn-glow text-white font-semibold px-10 py-3.5 rounded-full text-base sm:text-lg tracking-wide cursor-pointer">
+          Yes 🤍
+        </button>
+      </div>
+
+      <!-- Hidden Reply Message Box (Reveals on clicking Yes) -->
+      <div id="reply-box" class="hidden mt-7 pt-6 border-t border-pink-200/25">
+        <label for="reply-textarea" class="block font-cursive text-2xl sm:text-3xl text-pink-100 text-center mb-3">
+          Kuchh bhi likh do jo dil me ho... 💭
+        </label>
+        <textarea 
+          id="reply-textarea" 
+          rows="4" 
+          placeholder="Type your reply here Trappti..."
+          class="w-full rounded-2xl bg-white/15 border border-pink-200/35 focus:border-pink-300 focus:outline-none p-4 text-sm sm:text-base text-white placeholder-pink-100/60 resize-none transition"
+        ></textarea>
+        
+        <div id="reply-error" class="text-xs text-yellow-200 mt-2 hidden text-center">
+          Thoda sa kuchh likh to do pehle 😊
+        </div>
+
+        <button id="send-reply-btn" class="w-full mt-4 btn-glow text-white font-semibold py-3.5 rounded-full text-base cursor-pointer">
+          Send My Reply 💌
+        </button>
+      </div>
+
+      <!-- Confirmation State -->
+      <div id="reply-confirmation" class="hidden mt-7 pt-6 border-t border-pink-200/25 text-center">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-pink-400/30 border border-pink-200/50 text-2xl mb-3">
+          💖
+        </div>
+        <h3 class="font-cursive text-3xl text-pink-100 mb-2">Thank you, Trappti!</h3>
+        <p class="text-xs text-pink-100/85 mb-3">Tumhara message save ho gaya:</p>
+        <div id="confirmed-message-preview" class="bg-white/15 rounded-2xl p-4 text-sm text-white italic border border-pink-200/25 mb-5 whitespace-pre-wrap break-words"></div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a id="whatsapp-share-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-glow text-white text-sm font-medium px-6 py-3 rounded-full flex items-center justify-center gap-2">
+            <span>Send on WhatsApp</span>
+            <span>💬</span>
+          </a>
+          <button id="copy-reply-btn" class="bg-white/20 hover:bg-white/30 border border-white/30 text-white text-sm font-medium px-6 py-3 rounded-full transition cursor-pointer">
+            Copy Message
+          </button>
+        </div>
+        <p id="copy-toast" class="text-xs text-green-200 mt-2.5 hidden">Message copied! 📋</p>
+      </div>
+
+      <!-- Always Visible Closing Line -->
+      <div class="mt-9 pt-5 border-t border-white/15 text-center">
+        <p class="font-cursive text-3xl sm:text-4xl text-white text-glow">
+          Be happy and always smile 😊
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+    // =========================================================
+    // 1. AMBIENT TWINKLING STARS CANVAS
+    // =========================================================
+    const canvas = document.getElementById('ambient-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: Math.min(110, Math.floor(window.innerWidth / 9)) }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.5,
+        alpha: Math.random(),
+        speed: Math.random() * 0.018 + 0.004,
+        dir: Math.random() > 0.5 ? 1 : -1
+      }));
+    }
+
+    function animateStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        s.alpha += s.speed * s.dir;
+        if (s.alpha >= 1) { s.alpha = 1; s.dir = -1; }
+        if (s.alpha <= 0.15) { s.alpha = 0.15; s.dir = 1; }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = '#ffd6e8';
+        ctx.fill();
+      }
+      requestAnimationFrame(animateStars);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    animateStars();
+
+    // =========================================================
+    // 2. FLOATING HEARTS & BALLOONS
+    // =========================================================
+    const floatingLayer = document.getElementById('floating-layer');
+    const symbols = ['💖', '🤍', '💕', '🎈', '🌸', '✨', '💗', '🎈'];
+
+    function spawnFloater() {
+      const el = document.createElement('div');
+      el.className = 'floater';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 96 + '%';
+      el.style.fontSize = (Math.random() * 16 + 16) + 'px';
+      const duration = Math.random() * 8 + 10;
+      el.style.animationDuration = duration + 's';
+      floatingLayer.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+
+    for (let i = 0; i < 14; i++) {
+      setTimeout(spawnFloater, i * 450);
+    }
+    setInterval(spawnFloater, 1300);
+
+    // Heart Confetti Burst
+    function launchConfetti(x, y) {
+      const hearts = ['💖', '💕', '💗', '🤍', '✨', '🌸'];
+      for (let i = 0; i < 26; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-heart';
+        p.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.random() * 160 + 50;
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--ty', (Math.sin(angle) * dist - 50) + 'px');
+        p.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1450);
+      }
+    }
+
+    // =========================================================
+    // 3. YOUTUBE MUSIC INTEGRATION (Chehra - nkVVSZcm1H4)
+    // =========================================================
+    let ytPlayer = null;
+    let isMusicPlaying = false;
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('yt-player', {
+        height: '1',
+        width: '1',
+        videoId: 'nkVVSZcm1H4',
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: 'nkVVSZcm1H4',
+          playsinline: 1
+        },
+        events: {
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING) {
+              updateMusicUI(true);
+            } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
+              updateMusicUI(false);
+            }
+          }
+        }
+      });
+    }
+
+    function updateMusicUI(playing) {
+      isMusicPlaying = playing;
+      const playIcon = document.getElementById('icon-play');
+      const pauseIcon = document.getElementById('icon-pause');
+      const eq = document.getElementById('eq-container');
+      const status = document.getElementById('music-status');
+      if (playing) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        eq.classList.remove('eq-paused');
+        status.textContent = 'Playing now... 🎶';
+      } else {
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        eq.classList.add('eq-paused');
+        status.textContent = 'Tap play for music';
+      }
+    }
+
+    function startMusic() {
+      const bar = document.getElementById('music-bar');
+      bar.classList.remove('hidden');
+      bar.classList.add('flex');
+      if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        try {
+          ytPlayer.playVideo();
+          updateMusicUI(true);
+        } catch (err) {
+          updateMusicUI(false);
+        }
+      } else {
+        updateMusicUI(false);
+      }
+    }
+
+    document.getElementById('music-toggle-btn').addEventListener('click', () => {
+      if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
+      if (isMusicPlaying) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
+    });
+
+    // =========================================================
+    // 4. PAGE NAVIGATION
+    // =========================================================
+    function showPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+      const target = document.getElementById(pageId);
+      setTimeout(() => {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (pageId === 'page-3') {
+          revealLetterSequentially();
+        }
+      }, 60);
+    }
+
+    // =========================================================
+    // 5. PAGE 1: PLAYFUL ESCAPING "NO" BUTTON
+    // =========================================================
+    const noBtn = document.getElementById('no-btn');
+    const noWarning = document.getElementById('no-warning');
+    const yesPage1Btn = document.getElementById('yes-page1-btn');
+    const warningMessages = [
+      "You can't click No! You have to click Yes! 😜",
+      "Aree Trappti, No ka option nahi hai! 😂",
+      "Try again... sirf Yes hi kaam karega! 💖",
+      "Nope! Itni mehnat se banaya hai, Yes dabao na! 😉"
+    ];
+    let warningIdx = 0;
+
+    function moveNoButton(e) {
+      if (e) e.preventDefault();
+      // Make button fixed so it can jump freely across the viewport
+      const pad = 24;
+      const btnW = noBtn.offsetWidth || 90;
+      const btnH = noBtn.offsetHeight || 48;
+      const maxX = Math.max(pad, window.innerWidth - btnW - pad);
+      const maxY = Math.max(pad, window.innerHeight - btnH - pad);
+
+      const newX = Math.floor(Math.random() * (maxX - pad) + pad);
+      const newY = Math.floor(Math.random() * (maxY - pad) + pad);
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = newX + 'px';
+      noBtn.style.top = newY + 'px';
+      noBtn.style.zIndex = '60';
+
+      noWarning.textContent = warningMessages[warningIdx % warningMessages.length];
+      noWarning.classList.remove('opacity-0', 'scale-95');
+      noWarning.classList.add('opacity-100', 'scale-100');
+      warningIdx++;
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('touchstart', moveNoButton, { passive: false });
+    noBtn.addEventListener('click', moveNoButton);
+
+    yesPage1Btn.addEventListener('click', (e) => {
+      const rect = yesPage1Btn.getBoundingClientRect();
+      launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      noBtn.style.display = 'none';
+      startMusic();
+      setTimeout(() => showPage('page-2'), 450);
+    });
+
+    // =========================================================
+    // 6. PAGE 2: PHOTO GALLERY (13 Aesthetic Frames + Edit Upload)
+    // =========================================================
+    function makePlaceholderSVG(title, bg1, bg2, emoji) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="1000" fill="url(#g)"/>
+          <circle cx="160" cy="200" r="180" fill="rgba(255,255,255,0.14)"/>
+          <circle cx="660" cy="780" r="220" fill="rgba(255,255,255,0.12)"/>
+          <text x="50%" y="43%" text-anchor="middle" font-size="96">${emoji}</text>
+          <text x="50%" y="54%" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#ffffff" font-weight="bold">${title}</text>
+          <text x="50%" y="60%" text-anchor="middle" font-family="sans-serif" font-size="22" fill="rgba(255,255,255,0.85)">Tap "Edit Photos" to add her picture</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const slides = [
+      { file: '1000474203.jpg', mood: 'Blue Night Glow', caption: 'Glowing like the midnight sky... ✨', bg1: '#2e3192', bg2: '#1bffff', emoji: '💙' },
+      { file: '1000474204.jpg', mood: 'Peaceful Green Sky', caption: 'The most beautiful moment in every frame 🤍', bg1: '#43cea2', bg2: '#185a9d', emoji: '🌿' },
+      { file: '1000474205.jpg', mood: 'Rose In Hair', caption: 'That classic rose vibe suits you so well 🌹', bg1: '#f953c6', bg2: '#b91d73', emoji: '🌹' },
+      { file: '1000474206.jpg', mood: 'Warm Mirror Glow', caption: 'Effortlessly pretty in every reflection ✨', bg1: '#f2709c', bg2: '#ff9472', emoji: '🪞' },
+      { file: '1000474207.jpg', mood: 'Lakeside Golden Hour', caption: 'Free spirit by the serene water 🌅', bg1: '#c79081', bg2: '#dfa579', emoji: '🌊' },
+      { file: '1000474208.jpg', mood: 'Timeless Monochrome', caption: 'Pure black & white elegance 🖤', bg1: '#434343', bg2: '#000000', emoji: '🤍' },
+      { file: '1000474209.jpg', mood: 'Starry Night Stroll', caption: 'Shining brighter than all the night lights 🌙', bg1: '#4e54c8', bg2: '#8f94fb', emoji: '⭐' },
+      { file: '1000474210.jpg', mood: 'Yellow Flower Magic', caption: 'Warm lights & dreamy floral moments 🌼', bg1: '#f7971e', bg2: '#ffd200', emoji: '🌼' },
+      { file: '1000474211.jpg', mood: 'Sunny Road Smile', caption: 'Bright blue skies & golden vibes ☀️', bg1: '#2193b0', bg2: '#6dd5ed', emoji: '🌻' },
+      { file: '1000474212.jpg', mood: 'Graceful Saree Glam', caption: 'Absolutely breathtaking in traditional grace 💫', bg1: '#373b44', bg2: '#4286f4', emoji: '🧿' },
+      { file: '1000474214.jpg', mood: 'Chic Black Mirror Vibe', caption: 'Bold, stylish, and totally unforgettable 🖤', bg1: '#232526', bg2: '#414345', emoji: '✨' },
+      { file: '1000474215.jpg', mood: 'Classic Attitude', caption: 'A lot changed, and you only got stronger 👑', bg1: '#614385', bg2: '#516395', emoji: '👑' },
+      { file: '1000474216.jpg', mood: 'Sparkly Festive Charm', caption: 'Dazzling like the stars every single time ✨', bg1: '#8e2de2', bg2: '#ff6b9d', emoji: '💖' }
+    ].map((item, idx) => ({
+      ...item,
+      src: item.file,
+      fallback: makePlaceholderSVG(item.mood, item.bg1, item.bg2, item.emoji),
+      index: idx
+    }));
+
+    let currentSlide = 0;
+    let isAutoPlaying = true;
+    let slideTimer = null;
+
+    const galleryImg = document.getElementById('gallery-img');
+    const galleryMood = document.getElementById('gallery-mood');
+    const galleryCaption = document.getElementById('gallery-caption');
+    const slideCounter = document.getElementById('slide-counter');
+    const dotsContainer = document.getElementById('dots-container');
+
+    // Automatically fall back to aesthetic SVG if a local filename isn't found in the folder
+    galleryImg.addEventListener('error', () => {
+      const s = slides[currentSlide];
+      if (galleryImg.src !== s.fallback) {
+        galleryImg.src = s.fallback;
+      }
+    });
+
+    function renderDots() {
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+        dot.className = `h-2 rounded-full transition-all duration-300 cursor-pointer ${
+          idx === currentSlide
+            ? 'w-6 bg-white shadow-sm'
+            : 'w-2 bg-white/40 hover:bg-white/70'
+        }`;
+        dot.addEventListener('click', () => {
+          currentSlide = idx;
+          renderSlide();
+          resetAutoPlay();
+        });
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function renderSlide() {
+      const s = slides[currentSlide];
+      galleryImg.style.opacity = '0.2';
+      setTimeout(() => {
+        galleryImg.src = s.src;
+        galleryMood.textContent = s.mood;
+        galleryCaption.textContent = s.caption;
+        slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+        galleryImg.style.opacity = '1';
+      }, 180);
+      renderDots();
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      renderSlide();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      renderSlide();
+    }
+
+    function startAutoPlay() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(nextSlide, 4200);
+    }
+
+    function resetAutoPlay() {
+      if (isAutoPlaying) startAutoPlay();
+    }
+
+    document.getElementById('next-slide-btn').addEventListener('click', () => {
+      nextSlide();
+      resetAutoPlay();
+    });
+
+    document.getElementById('prev-slide-btn').addEventListener('click', () => {
+      prevSlide();
+      resetAutoPlay();
+    });
+
+    document.getElementById('slideshow-toggle-btn').addEventListener('click', () => {
+      isAutoPlaying = !isAutoPlaying;
+      document.getElementById('slideshow-icon').textContent = isAutoPlaying ? '⏸' : '▶';
+      document.getElementById('slideshow-label').textContent = isAutoPlaying ? 'Auto Play: On' : 'Auto Play: Off';
+      if (isAutoPlaying) startAutoPlay();
+      else clearInterval(slideTimer);
+    });
+
+    // Edit Photos panel toggle
+    document.getElementById('toggle-edit-btn').addEventListener('click', () => {
+      document.getElementById('edit-panel').classList.toggle('hidden');
+    });
+
+    // Single photo upload
+    document.getElementById('single-photo-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        slides[currentSlide].src = ev.target.result;
+        renderSlide();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Multiple photos upload (up to 13)
+    document.getElementById('multi-photo-input').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files).slice(0, slides.length);
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          slides[idx].src = ev.target.result;
+          if (idx === currentSlide || idx === 0) {
+            renderSlide();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    document.getElementById('to-page3-btn').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      showPage('page-3');
+    });
+
+    // Initialize gallery
+    renderSlide();
+    startAutoPlay();
+
+    // =========================================================
+    // 7. PAGE 3: LETTER REVEAL & INTERACTIVE REPLY BOX
+    // =========================================================
+    function revealLetterSequentially() {
+      const paragraphs = document.querySelectorAll('.letter-paragraph');
+      paragraphs.forEach((p, idx) => {
+        setTimeout(() => p.classList.add('revealed'), idx * 550);
+      });
+    }
+
+    const revealReplyBtn = document.getElementById('reveal-reply-btn');
+    const replyBox = document.getElementById('reply-box');
+    const replyTextarea = document.getElementById('reply-textarea');
+    const replyError = document.getElementById('reply-error');
+    const replyConfirmation = document.getElementById('reply-confirmation');
+    const confirmedPreview = document.getElementById('confirmed-message-preview');
+    const whatsappShareLink = document.getElementById('whatsapp-share-link');
+
+    revealReplyBtn.addEventListener('click', () => {
+      document.getElementById('reply-trigger-wrap').classList.add('hidden');
+      replyBox.classList.remove('hidden');
+      replyTextarea.focus();
+    });
+
+    document.getElementById('send-reply-btn').addEventListener('click', (e) => {
+      const msg = replyTextarea.value.trim();
+      if (!msg) {
+        replyError.classList.remove('hidden');
+        return;
+      }
+      replyError.classList.add('hidden');
+
+      const rect = e.currentTarget.getBoundingClientRect();
+      launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+      confirmedPreview.textContent = msg;
+      whatsappShareLink.href = `https://wa.me/?text=${encodeURIComponent("Hey! Maine tumhara surprise dekha 💕\n\n" + msg)}`;
+
+      replyBox.classList.add('hidden');
+      replyConfirmation.classList.remove('hidden');
+    });
+
+    document.getElementById('copy-reply-btn').addEventListener('click', () => {
+      const msg = confirmedPreview.textContent;
+      const temp = document.createElement('textarea');
+      temp.value = msg;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2500);
+    });
+  </script>
+</body>
+</html>
